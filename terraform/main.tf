@@ -27,3 +27,4 @@ resource "google_compute_subnetwork" "cloudops_subnet" {
     range_name    = "gke-services"
     ip_cidr_range = "10.30.0.0/20"
   }
+
