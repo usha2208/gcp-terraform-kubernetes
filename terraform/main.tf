@@ -28,3 +28,14 @@ resource "google_compute_subnetwork" "cloudops_subnet" {
   }
 }
 
+//creating artificat registry for docker images
+resource "google_artifact_registry_repository" "cloudops_repo" {
+  location      = var.region
+  repository_id = "cloudops-docker"
+  description   = "Docker images for CloudOps application"
+  format        = "DOCKER"
+
+  depends_on = [
+    google_project_service.apis["artifactregistry.googleapis.com"]
+  ]
+}

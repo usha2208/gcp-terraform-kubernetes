@@ -3,6 +3,7 @@
 resource "google_project_service" "apis" {
   for_each = toset([
     "compute.googleapis.com",
+    "artifactregistry.googleapis.com",
   ])
 
   project            = var.project_id
