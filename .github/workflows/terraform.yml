@@ -58,4 +58,7 @@ jobs:
       - name: Terraform Plan
         if: github.event_name == 'push'
         run: terraform plan -input=false -no-color
-
+        
+      - name: Terraform Apply
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: terraform apply -input=false -auto-approve
