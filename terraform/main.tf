@@ -15,3 +15,15 @@ resource "google_compute_subnetwork" "cloudops_subnet" {
 
   private_ip_google_access = true
 }
+
+# Secondary IP range for GKE Pods
+  secondary_ip_range {
+    range_name    = "gke-pods"
+    ip_cidr_range = "10.20.0.0/16"
+  }
+
+  # Secondary IP range for GKE Services
+  secondary_ip_range {
+    range_name    = "gke-services"
+    ip_cidr_range = "10.30.0.0/20"
+  }
