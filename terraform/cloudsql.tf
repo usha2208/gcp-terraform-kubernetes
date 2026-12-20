@@ -51,3 +51,9 @@ resource "google_sql_database" "incidents" {
   name     = "incidents"
   instance = google_sql_database_instance.cloudops_postgres.name
 }
+
+resource "google_sql_user" "cloudops_app" {
+  name     = "cloudops_app"
+  instance = google_sql_database_instance.cloudops_postgres.name
+  password = var.db_password
+}
