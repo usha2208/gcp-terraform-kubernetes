@@ -10,8 +10,8 @@ variable "region" {
   default     = "asia-south1"
 }
 
-variable "db_password" {
-  description = "Password for CloudOps PostgreSQL application user"
-  type        = string
-  sensitive   = true
-}
+# variable "db_password" {
+#   description = "Password for CloudOps PostgreSQL application user"
+#   type        = string
+#   sensitive   = true
+# }
