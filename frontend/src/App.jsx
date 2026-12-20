@@ -1,52 +1,87 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
-function App() {
-  const [incidents, setIncidents] = useState([
-    {
-      id: 1,
-      title: "Cloud Run 502 Error",
-      severity: "Critical",
-      status: "Open",
-    },
-    {
-      id: 2,
-      title: "Cloud SQL Connection Timeout",
-      severity: "High",
-      status: "Investigating",
-    },
-    {
-      id: 3,
-      title: "Terraform Deployment Failure",
-      severity: "Medium",
-      status: "Resolved",
-    },
-  ]);
+// FastAPI backend address
+const API_URL = "/api";
 
+function App() {
+  const [incidents, setIncidents] = useState([]);
   const [title, setTitle] = useState("");
   const [severity, setSeverity] = useState("Low");
+  const [error, setError] = useState("");
 
-  const addIncident = () => {
-    if (!title.trim()) return;
+  // GET: Load incidents from FastAPI
+  const fetchIncidents = async () => {
+    try {
+      const response = await fetch(`${API_URL}/incidents`);
 
-    const newIncident = {
-      id: Date.now(),
-      title: title.trim(),
-      severity: severity,
-      status: "Open",
-    };
+      if (!response.ok) {
+        throw new Error("Failed to fetch incidents");
+      }
 
-    setIncidents([...incidents, newIncident]);
-    setTitle("");
+      const data = await response.json();
+      setIncidents(data);
+      setError("");
+    } catch (err) {
+      console.error(err);
+      setError("Unable to load incidents from FastAPI");
+    }
   };
 
-  const updateStatus = (id, status) => {
-    setIncidents(
-      incidents.map((incident) =>
-        incident.id === id ? { ...incident, status } : incident
-      )
-    );
+  // Fetch incidents when dashboard opens
+  useEffect(() => {
+    fetchIncidents();
+  }, []);
+
+  // POST: Create incident in FastAPI
+  const addIncident = async () => {
+    if (!title.trim()) return;
+
+    try {
+      const response = await fetch(`${API_URL}/incidents`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: title.trim(),
+          severity: severity,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create incident");
+      }
+
+      setTitle("");
+      await fetchIncidents();
+    } catch (err) {
+      console.error(err);
+      setError("Unable to create incident");
+    }
+  };
+
+  // PATCH: Update incident status in FastAPI
+  const updateStatus = async (id, status) => {
+    try {
+      const response = await fetch(`${API_URL}/incidents/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to update incident");
+      }
+
+      await fetchIncidents();
+    } catch (err) {
+      console.error(err);
+      setError("Unable to update incident status");
+    }
   };
 
   const openCount = incidents.filter(
@@ -61,6 +96,8 @@ function App() {
     <div className="dashboard">
       <h1>CloudOps Incident Management</h1>
       <p>Monitor and manage cloud infrastructure incidents</p>
+
+      {error && <p style={{ color: "red" }}>{error}</p>}
 
       <div className="stats">
         <div className="stat-card">
