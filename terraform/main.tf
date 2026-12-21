@@ -41,7 +41,7 @@ resource "google_compute_firewall" "allow_iap_ssh" {
     ports    = ["22"]
   }
 
-  target_tags = ["cloudops-ssh"]
+
 }
 //creating artificat registry for docker images
 resource "google_artifact_registry_repository" "cloudops_repo" {
