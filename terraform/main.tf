@@ -27,7 +27,22 @@ resource "google_compute_subnetwork" "cloudops_subnet" {
     ip_cidr_range = "10.30.0.0/20"
   }
 }
+resource "google_compute_firewall" "allow_iap_ssh" {
+  name    = "cloudops-allow-iap-ssh"
+  network = "cloudops-vpc"
 
+  direction = "INGRESS"
+  priority  = 1000
+
+  source_ranges = ["35.235.240.0/20"]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["22"]
+  }
+
+  target_tags = ["cloudops-ssh"]
+}
 //creating artificat registry for docker images
 resource "google_artifact_registry_repository" "cloudops_repo" {
   location      = var.region
