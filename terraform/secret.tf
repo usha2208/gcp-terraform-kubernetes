@@ -1,3 +1,7 @@
+data "google_project" "current" {
+  project_id = var.project_id
+}
+
 resource "google_secret_manager_secret" "cloudops_db_password" {
   secret_id = "cloudops-db-password"
 
