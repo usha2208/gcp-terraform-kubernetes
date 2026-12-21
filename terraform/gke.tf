@@ -17,6 +17,9 @@ resource "google_container_cluster" "cloudops_gke" {
   workload_identity_config {
     workload_pool = "${var.project_id}.svc.id.goog"
   }
+    secret_manager_config {
+    enabled = true
+  }
 
   # Manage the worker nodes in a separate node pool
   remove_default_node_pool = true
