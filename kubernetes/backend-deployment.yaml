@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cloudops-backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: cloudops-backend
+
+  template:
+    metadata:
+      labels:
+        app: cloudops-backend
+
+    spec:
+      containers:
+        - name: backend
+          image: asia-south1-docker.pkg.dev/active-cable-448606-g5/cloudops-docker/cloudops-backend:v1
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: DB_HOST
+              value: "10.99.0.3"
+
+            - name: DB_PORT
+              value: "5432"
+
+            - name: DB_NAME
+              value: "incidents"
+
+            - name: DB_USER
+              value: "cloudops_app"
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cloudops-db-credentials
+                  key: password
