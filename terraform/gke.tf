@@ -14,6 +14,10 @@ resource "google_container_cluster" "cloudops_gke" {
     services_secondary_range_name = "gke-services"
   }
 
+  workload_identity_config {
+    workload_pool = "${var.project_id}.svc.id.goog"
+  }
+
   # Manage the worker nodes in a separate node pool
   remove_default_node_pool = true
   initial_node_count       = 1
@@ -72,6 +76,11 @@ resource "google_container_node_pool" "cloudops_nodes" {
     disk_type    = "pd-standard"
 
     service_account = google_service_account.gke_nodes.email
+
+    # Enables the GKE metadata server so pods can use Workload Identity credentials.
+    workload_metadata_config {
+      mode = "GKE_METADATA"
+    }
 
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform"
