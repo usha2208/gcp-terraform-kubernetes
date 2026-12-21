@@ -27,6 +27,9 @@ jobs:
     name: Terraform Validate and Plan
     runs-on: ubuntu-latest
 
+    env:
+      TF_VAR_db_password: ${{ secrets.DB_PASSWORD }}
+
     defaults:
       run:
         working-directory: ./terraform
