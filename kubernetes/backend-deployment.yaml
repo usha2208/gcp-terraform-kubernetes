@@ -26,7 +26,7 @@ spec:
 
       containers:
         - name: backend
-          image: asia-south1-docker.pkg.dev/active-cable-448606-g5/cloudops-docker/cloudops-backend:v1
+          image: asia-south1-docker.pkg.dev/active-cable-448606-g5/cloudops-docker/cloudops-backend:v2
           ports:
             - containerPort: 8000
           env:
